@@ -504,6 +504,44 @@
         <item>@string/p_scheduled</item>
     </string-array>
 
+    <string-array name="mt10g_watch_look_names">
+        <item>@string/mt10g_look_digital_date</item>
+        <item>@string/mt10g_look_digital_arc</item>
+        <item>@string/mt10g_look_sport_date</item>
+        <item>@string/mt10g_look_classic_light</item>
+        <item>@string/mt10g_look_classic_dark</item>
+        <item>@string/mt10g_look_elegant_gold</item>
+        <item>@string/mt10g_look_elegant_silver</item>
+        <item>@string/mt10g_look_elegant_dark_gold</item>
+        <item>@string/mt10g_look_chrono_gold</item>
+        <item>@string/mt10g_look_chrono_sport_yellow</item>
+        <item>@string/mt10g_look_chrono_sport_cyan</item>
+    </string-array>
+    <string-array name="mt10g_watch_look_values" translatable="false">
+        <item>3:3</item>
+        <item>3:0</item>
+        <item>0:3</item>
+        <item>0:1</item>
+        <item>0:0</item>
+        <item>2:0</item>
+        <item>2:3</item>
+        <item>2:4</item>
+        <item>4:1</item>
+        <item>4:2</item>
+        <item>4:3</item>
+    </string-array>
+
+    <string-array name="mt10g_face_battery_names">
+        <item>@string/mt10g_face_battery_watch</item>
+        <item>@string/mt10g_face_battery_phone</item>
+        <item>@string/mt10g_face_battery_none</item>
+    </string-array>
+    <string-array name="mt10g_face_battery_values" translatable="false">
+        <item>watch</item>
+        <item>phone</item>
+        <item>off</item>
+    </string-array>
+
     <string-array name="sedentary_reminder">
         <item>@string/off</item>
         <item>@string/on</item>

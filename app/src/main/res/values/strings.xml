@@ -2421,6 +2421,57 @@
     <string name="devicetype_mykronoz_zetime" translatable="false">MyKronoz ZeTime</string>
     <string name="devicetype_id115" translatable="false">ID115</string>
     <string name="devicetype_watch9" translatable="false">Watch 9</string>
+    <string name="devicetype_tcl_movetime_mt10g" translatable="false">TCL MOVETIME MT10G</string>
+    <string name="mt10g_wallpaper_info">Watch face background for the TCL MOVETIME MT10G. The picture is cropped to a centered square and sent at 400 x 400.</string>
+    <string name="mt10g_prefs_watch_look">Watch face</string>
+    <string name="mt10g_prefs_watch_look_summary">The built-in face and style your background picture is shown behind. Applied right away to the picture you last sent from Aurora (the watch takes 1-2 minutes to update).</string>
+    <string name="mt10g_look_digital_date">Digital with date (white, red ticks)</string>
+    <string name="mt10g_look_digital_arc">Digital, large, with red arc (best with date and weather)</string>
+    <string name="mt10g_prefs_face_overlay">Date and weather on the face</string>
+    <string name="mt10g_prefs_face_overlay_summary">The watch faces cannot show the weather, so Aurora paints the date and the temperature on your background picture and sends it again when they change (a new day, or the weather at most once an hour; each send takes 1-2 minutes). Send a picture once to start.</string>
+    <string name="mt10g_look_sport_date">Sport with date (white hands)</string>
+    <string name="mt10g_look_classic_light">Classic, white hands</string>
+    <string name="mt10g_look_classic_dark">Classic, black hands</string>
+    <string name="mt10g_prefs_probe">Diagnostics (read only)</string>
+    <string name="mt10g_prefs_probe_summary">Reads hidden parts of the watch that the official app only uses from its test menu. Nothing is written to the watch.</string>
+    <string name="mt10g_prefs_probe_bandfs">Read the watch\'s internal report</string>
+    <string name="mt10g_prefs_probe_bandfs_summary">Asks for the file system report (at most 1 MB) and saves it in the app\'s private files as mt10g-bandfs.bin.</string>
+    <string name="mt10g_prefs_probe_factory">Ask the factory test interface</string>
+    <string name="mt10g_prefs_probe_factory_summary">Sends four read-only questions (echo, rom, serial number, flag) and writes the answers to mt10g-probe.log.</string>
+    <string name="mt10g_prefs_probe_test">Start the manual factory test (changes the watch)</string>
+    <string name="mt10g_prefs_probe_test_summary">Asks the watch to open its factory test mode, driven from its own screen. Unlike the other two buttons this one starts something on the watch.</string>
+    <string name="mt10g_probe_test_title">Start the factory test?</string>
+    <string name="mt10g_probe_test_message">The watch will enter its factory test mode and show test screens. The test may write production flags. Aurora reads the flag first and only listens afterwards. If the watch stays stuck, hold its button until it restarts. Do this only if you accept that.</string>
+    <string name="mt10g_probe_test_go">Start</string>
+    <string name="mt10g_probe_test_cancel">Cancel</string>
+    <string name="mt10g_probe_not_connected">The watch is not connected yet</string>
+    <string name="mt10g_probe_busy">The watch is busy, try again in a minute</string>
+    <string name="mt10g_probe_result">%1$s</string>
+    <string name="mt10g_wifi_title">The watch wants to join a Wi-Fi network</string>
+    <string name="mt10g_wifi_text">Network: %1$s. Type its password (8 to 33 characters, no spaces). It goes to the watch over Bluetooth without encryption, so use a guest network or a phone hotspot if you can.</string>
+    <string name="mt10g_wifi_wrong">That password is not valid for %1$s: it needs 8 to 33 characters without spaces. Try again.</string>
+    <string name="mt10g_wifi_label">Wi-Fi password</string>
+    <string name="mt10g_wifi_action">Type the password</string>
+    <string name="mt10g_wifi_sent">Password sent to the watch</string>
+    <string name="mt10g_look_elegant_gold">Elegant, gold dots and hands (open dial, date and weather)</string>
+    <string name="mt10g_look_elegant_silver">Elegant, silver ring with date window</string>
+    <string name="mt10g_look_elegant_dark_gold">Elegant, gold ring with date window</string>
+    <string name="mt10g_look_chrono_gold">Chronograph, gold bezel and sub-dials</string>
+    <string name="mt10g_look_chrono_sport_yellow">Chronograph sport, yellow</string>
+    <string name="mt10g_look_chrono_sport_cyan">Chronograph sport, cyan</string>
+    <string name="mt10g_prefs_notifications">Notifications</string>
+    <string name="mt10g_prefs_notifications_summary">WhatsApp and SMS are off by default</string>
+    <string name="mt10g_prefs_notify_whatsapp">Show WhatsApp notifications on the watch</string>
+    <string name="mt10g_prefs_notify_sms">Show SMS notifications on the watch</string>
+    <string name="mt10g_heart_rate_hint">Measure your heart rate on the watch. It shows up here after the next sync, which happens every 15 minutes.</string>
+    <string name="mt10g_workout">Workout</string>
+    <string name="mt10g_workout_started">Workout mode on: the watch is asked for the heart rate every 30 seconds, for up to 3 hours. This uses more battery, so tap the button again when you are done.</string>
+    <string name="mt10g_workout_stopped">Workout mode off</string>
+    <string name="mt10g_prefs_face_battery">Battery on the watch face</string>
+    <string name="mt10g_prefs_face_battery_summary">Painted into the picture like the date, with a small watch or phone symbol. It is sent again only when the level changes by 10 points or more, at most once an hour, because every transfer uses the watch battery.</string>
+    <string name="mt10g_face_battery_watch">The watch battery</string>
+    <string name="mt10g_face_battery_phone">The phone battery</string>
+    <string name="mt10g_face_battery_none">None</string>
     <string name="devicetype_watchx" translatable="false">Watch X</string>
     <string name="devicetype_watchxplus" translatable="false">Watch X Plus</string>
     <string name="devicetype_roidmi" translatable="false">Roidmi</string>

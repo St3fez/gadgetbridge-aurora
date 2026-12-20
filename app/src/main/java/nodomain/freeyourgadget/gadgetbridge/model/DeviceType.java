@@ -607,6 +607,7 @@ import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreSpaceOneC
 import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreSportX20Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.soundcore.SoundcoreV20iCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.supercars.SuperCarsCoordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.tcl.movetime.MT10GCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.test.TestDeviceCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.teufel.TeufelMyndCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.thermalprinter.ThermalPrinterCoordinator;
@@ -1337,6 +1338,7 @@ public enum DeviceType {
     F8SCALE(F8ScaleCoordinator.class),
     EIGHTBITDO_MICRO(EightBitDoMicroCoordinator.class),
     INNOVO_IP900BP_B(InnovoPulseOximeterCoordinator.class),
+    TCL_MOVETIME_MT10G(MT10GCoordinator.class),
     TEST(TestDeviceCoordinator.class);
 
     private DeviceCoordinator coordinator;

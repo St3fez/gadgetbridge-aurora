@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceScreen
+        android:icon="@drawable/ic_watchface"
+        android:key="screen_mt10g_watch_face"
+        android:persistent="false"
+        android:summary="@string/mt10g_prefs_watch_look_summary"
+        android:title="@string/mt10g_prefs_watch_look">
+
+        <ListPreference
+            android:defaultValue="3:0"
+            android:entries="@array/mt10g_watch_look_names"
+            android:entryValues="@array/mt10g_watch_look_values"
+            android:key="pref_mt10g_watch_look"
+            android:title="@string/mt10g_prefs_watch_look"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="pref_mt10g_face_overlay"
+            android:layout="@layout/preference_checkbox"
+            android:summary="@string/mt10g_prefs_face_overlay_summary"
+            android:title="@string/mt10g_prefs_face_overlay" />
+
+        <ListPreference
+            android:defaultValue="watch"
+            android:entries="@array/mt10g_face_battery_names"
+            android:entryValues="@array/mt10g_face_battery_values"
+            android:key="pref_mt10g_face_battery"
+            android:summary="@string/mt10g_prefs_face_battery_summary"
+            android:title="@string/mt10g_prefs_face_battery" />
+
+    </PreferenceScreen>
+
+    <PreferenceScreen
+        android:icon="@drawable/ic_notifications"
+        android:key="screen_mt10g_notifications"
+        android:persistent="false"
+        android:summary="@string/mt10g_prefs_notifications_summary"
+        android:title="@string/mt10g_prefs_notifications">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="pref_mt10g_notify_whatsapp"
+            android:layout="@layout/preference_checkbox"
+            android:title="@string/mt10g_prefs_notify_whatsapp" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="pref_mt10g_notify_sms"
+            android:layout="@layout/preference_checkbox"
+            android:title="@string/mt10g_prefs_notify_sms" />
+
+    </PreferenceScreen>
+
+    <PreferenceScreen
+        android:icon="@drawable/ic_watchface"
+        android:key="screen_mt10g_probe"
+        android:persistent="false"
+        android:summary="@string/mt10g_prefs_probe_summary"
+        android:title="@string/mt10g_prefs_probe">
+
+        <Preference
+            android:key="pref_mt10g_probe_bandfs"
+            android:persistent="false"
+            android:summary="@string/mt10g_prefs_probe_bandfs_summary"
+            android:title="@string/mt10g_prefs_probe_bandfs" />
+
+        <Preference
+            android:key="pref_mt10g_probe_factory"
+            android:persistent="false"
+            android:summary="@string/mt10g_prefs_probe_factory_summary"
+            android:title="@string/mt10g_prefs_probe_factory" />
+
+        <Preference
+            android:key="pref_mt10g_probe_test"
+            android:persistent="false"
+            android:summary="@string/mt10g_prefs_probe_test_summary"
+            android:title="@string/mt10g_prefs_probe_test" />
+
+    </PreferenceScreen>
+</androidx.preference.PreferenceScreen>

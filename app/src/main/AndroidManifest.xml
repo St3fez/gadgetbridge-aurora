@@ -798,6 +798,9 @@
             android:name=".service.wifi.WifiSessionStopReceiver"
             android:exported="false" />
         <receiver
+            android:name=".service.devices.tcl.movetime.MT10GWifiReceiver"
+            android:exported="false" />
+        <receiver
             android:name=".service.gallery.GalleryDownloadCancelReceiver"
             android:exported="false" />
         <receiver
