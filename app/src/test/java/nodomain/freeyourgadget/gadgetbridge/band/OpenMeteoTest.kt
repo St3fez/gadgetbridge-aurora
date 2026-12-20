@@ -2,6 +2,7 @@ package nodomain.freeyourgadget.gadgetbridge.band
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class OpenMeteoTest {
@@ -54,6 +55,28 @@ class OpenMeteoTest {
         assertEquals(40, spec.precipProbability)
         assertEquals(1_000, spec.timestamp)
         assertEquals("Roma", spec.location)
+    }
+
+    @Test
+    fun theBandsTodaySlotCarriesTomorrow() {
+        val json = """{"current":{"temperature_2m":18.4,"weather_code":3},"daily":{"temperature_2m_max":[21.2,23.7],"temperature_2m_min":[11.0,13.4],"precipitation_probability_max":[40,10],"uv_index_max":[3.4,4.0]}}"""
+        val spec = OpenMeteo.parseForecast(json, place, 1)
+        assertEquals(OpenMeteo.kelvin(23.7), spec.todayMaxTemp)
+        assertEquals(OpenMeteo.kelvin(13.4), spec.todayMinTemp)
+        assertEquals(40, spec.precipProbability)
+    }
+
+    @Test
+    fun aNullTomorrowFallsBackToToday() {
+        val json = """{"current":{"temperature_2m":18.4,"weather_code":3},"daily":{"temperature_2m_max":[21.2,null],"temperature_2m_min":[11.0,null]}}"""
+        val spec = OpenMeteo.parseForecast(json, place, 1)
+        assertEquals(OpenMeteo.kelvin(21.2), spec.todayMaxTemp)
+        assertEquals(OpenMeteo.kelvin(11.0), spec.todayMinTemp)
+    }
+
+    @Test
+    fun theForecastAsksForTwoDays() {
+        assertTrue(OpenMeteo.forecastUrl(place).contains("forecast_days=2"))
     }
 
     @Test

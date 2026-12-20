@@ -22,7 +22,7 @@ object OpenMeteo {
             "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,cloud_cover,surface_pressure," +
             "wind_speed_10m,wind_direction_10m" +
             "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max" +
-            "&timezone=auto&forecast_days=1&wind_speed_unit=kmh"
+            "&timezone=auto&forecast_days=2&wind_speed_unit=kmh"
 
     fun kelvin(celsius: Double): Int = (celsius + 273.15).roundToInt()
 
@@ -66,6 +66,13 @@ object OpenMeteo {
         val daily = root.getJSONObject("daily")
         fun day(key: String, fallback: Double = 0.0) = daily.optJSONArray(key)?.optDouble(0, fallback) ?: fallback
 
+        /** The value of a daily array at [index] (0 today, 1 tomorrow); null when the array, the index or the value is missing. */
+        fun dailyValue(key: String, index: Int): Double? {
+            val array = daily.optJSONArray(key) ?: return null
+            return if (array.isNull(index)) null else array.optDouble(index).takeUnless { it.isNaN() }
+        }
+        val currentCelsius = current.getDouble("temperature_2m")
+
         return WeatherSpec().apply {
             timestamp = nowSeconds
             location = place.name
@@ -81,8 +88,10 @@ object OpenMeteo {
             pressure = current.optDouble("surface_pressure", 0.0).toFloat()
             windSpeed = current.optDouble("wind_speed_10m", 0.0).toFloat()
             windDirection = current.optInt("wind_direction_10m", 0)
-            todayMaxTemp = kelvin(day("temperature_2m_max", current.getDouble("temperature_2m")))
-            todayMinTemp = kelvin(day("temperature_2m_min", current.getDouble("temperature_2m")))
+            // The band's "today" slot deliberately carries TOMORROW's range (watchface "Neon Forecast" shows it as DOMANI);
+            // fall back to today's numbers, then to the current temperature.
+            todayMaxTemp = kelvin(dailyValue("temperature_2m_max", 1) ?: dailyValue("temperature_2m_max", 0) ?: currentCelsius)
+            todayMinTemp = kelvin(dailyValue("temperature_2m_min", 1) ?: dailyValue("temperature_2m_min", 0) ?: currentCelsius)
             precipProbability = day("precipitation_probability_max").roundToInt()
             uvIndex = day("uv_index_max").toFloat()
         }
