@@ -99,6 +99,7 @@ import nodomain.freeyourgadget.gadgetbridge.activities.charts.ActivityChartsActi
 import nodomain.freeyourgadget.gadgetbridge.activities.dashboard.ActivityGauge;
 import nodomain.freeyourgadget.gadgetbridge.activities.dashboard.GaugeDrawer;
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.DeviceSettingsActivity;
+import nodomain.freeyourgadget.gadgetbridge.band.BandReconnect;
 import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.DeviceSettingsPreferenceConst;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHandler;
 import nodomain.freeyourgadget.gadgetbridge.database.DBHelper;
@@ -298,6 +299,12 @@ public class GBDeviceAdapterv2 extends ListAdapter<GBDevice, GBDeviceAdapterv2.V
         if (!device.getDeviceCoordinator().isConnectable()) {
             device.setState(GBDevice.State.WAITING_FOR_SCAN);
             device.sendDeviceUpdateIntent(GBApplication.getContext(), GBDevice.DeviceUpdateSubject.CONNECTION_STATE);
+            return;
+        }
+
+        if (device.getDeviceCoordinator().getConnectionType().usesBluetoothLE()) {
+            // reset, listen for the band's advertisement, then connect: no restart needed to get it to answer
+            BandReconnect.start(context, device);
             return;
         }
 

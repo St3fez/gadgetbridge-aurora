@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="band_reconnect_not_heard">The band does not answer. If it is connected to another app or phone (Zepp, Mi Fitness), disconnect it there. Trying once more anyway.</string>
+</resources>
