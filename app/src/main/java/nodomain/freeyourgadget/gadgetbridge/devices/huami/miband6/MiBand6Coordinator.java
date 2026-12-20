@@ -67,6 +67,12 @@ public class MiBand6Coordinator extends HuamiCoordinator {
         return true;
     }
 
+    /** Navigation: turn-by-turn instructions from Google Maps are sent to the band as a vibrating notification with a direction icon. */
+    @Override
+    public boolean supportsNavigation(@NonNull final GBDevice device) {
+        return true;
+    }
+
     @Override
     public boolean supportsUnicodeEmojis(@NonNull GBDevice device) {
         return true;
@@ -145,6 +151,7 @@ public class MiBand6Coordinator extends HuamiCoordinator {
         notifications.add(R.xml.devicesettings_vibrationpatterns);
         notifications.add(R.xml.devicesettings_phone_silent_mode);
         notifications.add(R.xml.devicesettings_transliteration);
+        notifications.add(R.xml.devicesettings_navigation_notifications);
         final List<Integer> calendar = deviceSpecificSettings.addRootScreen(DeviceSpecificSettingsScreen.CALENDAR);
         calendar.add(R.xml.devicesettings_sync_calendar);
         calendar.add(R.xml.devicesettings_reserve_reminders_calendar);

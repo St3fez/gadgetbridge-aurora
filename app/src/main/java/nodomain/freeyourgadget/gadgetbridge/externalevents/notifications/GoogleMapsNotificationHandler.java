@@ -33,6 +33,8 @@ import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
@@ -42,6 +44,9 @@ import nodomain.freeyourgadget.gadgetbridge.util.Prefs;
 
 public class GoogleMapsNotificationHandler {
     private static final Logger LOG = LoggerFactory.getLogger(GoogleMapsNotificationHandler.class);
+
+    /** Matches a clock time such as "11:55" or "9:05", used to pull the ETA out of a localized sub-text. */
+    private static final Pattern TIME_PATTERN = Pattern.compile("\\d{1,2}:\\d{2}");
 
     private boolean shouldSendNavigation = false;
 
@@ -1196,17 +1201,52 @@ public class GoogleMapsNotificationHandler {
             if (!NotificationCompat.getLocalOnly(notification))
                 return false; // ignore non-local notifications
 
-            final String distance = Optional.ofNullable(notification.extras.get("android.title")).orElse("").toString(); // eg 100 yd
-            final String instruction = Optional.ofNullable(notification.extras.get("android.text")).orElse("").toString();  // eg: High St towards Blah
-            final String navLine = Optional.ofNullable(notification.extras.get("android.subText")).orElse("").toString()
-                    .replaceAll("\u00A0", " "); // eg: 13 min · 4.6 mi · 11:55 ETA
+            // Google Maps has used two notification layouts over time:
+            //   older: title = distance ("100 m"), text = instruction, subText = "13 min · 4.6 mi · 11:55 ETA"
+            //   newer: title = "100 m · Turn left onto Main St", text = null, subText = "Arrival: 11:55" (localized)
+            final String title = Optional.ofNullable(notification.extras.get("android.title")).orElse("").toString()
+                    .replaceAll("\u00A0", " ");
+            final String text = Optional.ofNullable(notification.extras.get("android.text")).orElse("").toString()
+                    .replaceAll("\u00A0", " ");
+            final String subText = Optional.ofNullable(notification.extras.get("android.subText")).orElse("").toString()
+                    .replaceAll("\u00A0", " ");
 
-            final String[] navLines = navLine.split("·");
-            for (int i = 0; i < navLines.length; i++) navLines[i] = navLines[i].trim();
-            if (navLines.length < 3)
-                return false; // not in the format we expected - might be 'Shared with you' notification
-            // navLines now has at least 3 elements
-            LOG.info("Google Maps notification: {},{},{},{},{}", instruction, distance, navLines[0], navLines[1], navLines[2]);
+            String distance;
+            String instruction;
+            String eta = null;
+            if (title.contains("·")) {
+                // newer layout: distance and instruction are both in the title
+                final int sep = title.indexOf('·');
+                distance = title.substring(0, sep).trim();
+                instruction = title.substring(sep + 1).trim();
+                final Matcher etaMatcher = TIME_PATTERN.matcher(subText);
+                if (etaMatcher.find()) {
+                    eta = etaMatcher.group();
+                }
+            } else if (!text.isBlank()) {
+                // older layout: distance in the title, instruction in the text
+                distance = title.trim();
+                instruction = text.trim();
+                final String[] navLines = subText.split("·");
+                for (int i = 0; i < navLines.length; i++) navLines[i] = navLines[i].trim();
+                if (navLines.length >= 3 && navLines[2].contains("ETA")) {
+                    eta = navLines[2].replace("ETA", "").trim();
+                } else {
+                    final Matcher etaMatcher = TIME_PATTERN.matcher(subText);
+                    if (etaMatcher.find()) {
+                        eta = etaMatcher.group();
+                    }
+                }
+            } else {
+                // a title with no separator and no text - e.g. a 'Shared with you' notification, not a turn
+                return false;
+            }
+
+            if (instruction.isBlank() && distance.isBlank())
+                return false; // nothing useful to show
+
+            LOG.info("Google Maps notification: title={} text={} subText={} -> distance={}, instruction={}, eta={}",
+                    title, text, subText, distance, instruction, eta);
             int matchedIcon = -1;
             // getLargeIcon only works in API 23+ - don't try and get icons on older devices
             Icon icon = notification.getLargeIcon();
@@ -1259,8 +1299,8 @@ public class GoogleMapsNotificationHandler {
             navInfo.setInstruction(instruction);
             if (!distance.isBlank())
                 navInfo.setDistanceToTurn(distance);
-            if (navLines[2].contains("ETA"))
-                navInfo.setETA(navLines[2].replace("ETA", "").trim());
+            if (eta != null && !eta.isBlank())
+                navInfo.setETA(eta);
 
             LOG.info("Parsed navigation: {}", navInfo);
 
